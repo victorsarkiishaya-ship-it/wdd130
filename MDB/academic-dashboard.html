@@ -1,12 +1,24 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Victor Ishaya | Academic Dashboard</title>
+  <meta name="description" content="Academic dashboard for Ishaya Victor Sarki, a Software Development student at BYU-Pathway Worldwide.">
+  <title>Academic Dashboard | Ishaya Victor Sarki</title>
 
   <style>
+    :root {
+      --navy: #102b50;
+      --blue: #2563eb;
+      --light-blue: #eff6ff;
+      --background: #f5f7fb;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #16a34a;
+      --border: #e5eaf1;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -14,249 +26,596 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      color: #1e293b;
-      padding: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
     }
 
-    .container {
-      max-width: 1000px;
-      margin: auto;
+    .layout {
+      display: flex;
+      min-height: 100vh;
     }
 
-    header {
-      background: #12345a;
+    .sidebar {
+      width: 250px;
+      background: var(--navy);
       color: white;
-      padding: 35px 20px;
-      border-radius: 15px;
-      text-align: center;
-      margin-bottom: 25px;
+      padding: 30px 20px;
+      flex-shrink: 0;
     }
 
-    header h1 {
-      font-size: 30px;
-      margin-bottom: 10px;
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 40px;
     }
 
-    header p {
-      margin: 7px 0;
+    .brand span {
+      color: #93c5fd;
+    }
+
+    .nav-title {
+      color: #aabbd0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 25px 10px 12px;
+    }
+
+    .nav-link {
+      display: block;
       color: #dbeafe;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+      font-size: 14px;
     }
 
-    .section-title {
-      margin: 25px 0 15px;
-      font-size: 22px;
+    .nav-link.active,
+    .nav-link:hover {
+      background: #23466f;
+      color: white;
     }
 
-    .summary {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 15px;
+    .main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: white;
+      padding: 20px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar h2 {
+      font-size: 19px;
+    }
+
+    .topbar small {
+      color: var(--muted);
+    }
+
+    .profile-initials {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--light-blue);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .content {
+      max-width: 1200px;
+      margin: auto;
+      padding: 35px;
+    }
+
+    .welcome {
       margin-bottom: 25px;
     }
 
-    .summary-card {
+    .welcome h1 {
+      font-size: 27px;
+      margin-bottom: 5px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+    }
+
+    .profile-card {
+      background: linear-gradient(120deg, #102b50, #2563eb);
+      color: white;
+      padding: 28px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 25px rgba(16, 43, 80, 0.12);
+    }
+
+    .profile-card h2 {
+      font-size: 22px;
+      margin-bottom: 7px;
+    }
+
+    .profile-card p {
+      color: #dbeafe;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
       background: white;
       padding: 22px;
       border-radius: 12px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-      text-align: center;
+      border: 1px solid var(--border);
     }
 
-    .summary-card h2 {
-      color: #12345a;
-      font-size: 28px;
+    .stat-card p {
+      color: var(--muted);
+      font-size: 13px;
       margin-bottom: 8px;
     }
 
-    .summary-card p {
-      color: #64748b;
+    .stat-card h2 {
+      font-size: 27px;
+      color: var(--navy);
     }
 
-    .courses {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
     }
 
-    .course-card {
+    .section-heading h2 {
+      font-size: 20px;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .course-list {
       background: white;
-      padding: 20px;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      overflow: hidden;
     }
 
-    .course-card h3 {
-      color: #12345a;
-      margin-bottom: 10px;
+    .course-header,
+    .course-row {
+      display: grid;
+      grid-template-columns: 1.2fr 2fr 0.7fr 0.7fr;
+      align-items: center;
+      gap: 15px;
+      padding: 16px 20px;
+    }
+
+    .course-header {
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .course-row {
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .course-name strong {
+      display: block;
+      color: var(--text);
+    }
+
+    .course-name small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 20px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 20px;
+    }
+
+    .score {
+      font-weight: bold;
+      white-space: nowrap;
     }
 
     .grade {
-      font-size: 25px;
+      display: inline-block;
+      padding: 5px 12px;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 20px;
       font-weight: bold;
-      margin: 10px 0;
-      color: #15803d;
-    }
-
-    .progress {
-      background: #e2e8f0;
-      height: 10px;
-      border-radius: 20px;
-      overflow: hidden;
-      margin-top: 12px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: #16a34a;
-      border-radius: 20px;
+      font-size: 12px;
+      text-align: center;
     }
 
     .note {
+      background: var(--light-blue);
+      border-left: 4px solid var(--blue);
+      padding: 17px;
       margin-top: 25px;
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      line-height: 1.6;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
     }
 
     footer {
       text-align: center;
-      margin-top: 30px;
-      padding: 20px;
-      color: #64748b;
-      font-size: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 25px;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 200px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .course-header,
+      .course-row {
+        grid-template-columns: 1.2fr 1.5fr 0.6fr 0.6fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 18px;
+      }
+
+      .brand {
+        margin-bottom: 15px;
+      }
+
+      .nav-title {
+        display: none;
+      }
+
+      .nav-link {
+        display: inline-block;
+        margin: 5px 3px;
+        padding: 8px 10px;
+      }
+
+      .topbar {
+        padding: 15px 20px;
+      }
+
+      .content {
+        padding: 22px 15px;
+      }
+
+      .welcome h1 {
+        font-size: 23px;
+      }
+
+      .stats {
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card h2 {
+        font-size: 23px;
+      }
+
+      .course-header {
+        display: none;
+      }
+
+      .course-row {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        padding: 15px;
+      }
+
+      .progress-area {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      .grade {
+        justify-self: end;
+      }
+
+      .score {
+        display: none;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 
 <body>
+  <div class="layout">
 
-  <div class="container">
+    <aside class="sidebar">
+      <div class="brand">STUDENT <span>PORTAL</span></div>
 
-    <header>
-      <h1>Academic Performance Dashboard</h1>
-      <p><strong>Student:</strong> Victor Ishaya</p>
-      <p><strong>Institution:</strong> BYU-Pathway Worldwide</p>
-      <p><strong>Programme:</strong> Software Development (Accelerated)</p>
-      <p><strong>Degree:</strong> Bachelor's Degree</p>
-    </header>
+      <div class="nav-title">Main Menu</div>
+      <a href="#overview" class="nav-link active">Dashboard</a>
+      <a href="#profile" class="nav-link">My Profile</a>
+      <a href="#courses" class="nav-link">My Courses</a>
+      <a href="#results" class="nav-link">Academic Results</a>
 
-    <h2 class="section-title">Academic Overview</h2>
+      <div class="nav-title">Institution</div>
+      <a href="https://www.byupathway.edu/" target="_blank"
+         rel="noopener noreferrer" class="nav-link">
+        BYU-Pathway Website
+      </a>
+    </aside>
 
-    <section class="summary">
+    <main class="main">
 
-      <div class="summary-card">
-        <h2>8</h2>
-        <p>Courses Listed</p>
-      </div>
-
-      <div class="summary-card">
-        <h2>98.39%</h2>
-        <p>Average Score</p>
-      </div>
-
-      <div class="summary-card">
-        <h2>8</h2>
-        <p>Courses Passed</p>
-      </div>
-
-    </section>
-
-    <h2 class="section-title">Course Grades</h2>
-
-    <section class="courses">
-
-      <div class="course-card">
-        <h3>PC101 – Life Skills</h3>
-        <p>Grade: A</p>
-        <div class="grade">96.46%</div>
-        <div class="progress">
-          <div class="progress-bar" style="width:96.46%"></div>
+      <header class="topbar">
+        <div>
+          <h2>Academic Dashboard</h2>
+          <small>Student academic overview</small>
         </div>
-      </div>
+        <div class="profile-initials">IVS</div>
+      </header>
 
-      <div class="course-card">
-        <h3>PC102 – Professional Skills</h3>
-        <p>Grade: A</p>
-        <div class="grade">94.41%</div>
-        <div class="progress">
-          <div class="progress-bar" style="width:94.41%"></div>
+      <div class="content" id="overview">
+
+        <section class="welcome">
+          <h1>Welcome, Ishaya Victor Sarki!</h1>
+          <p>Here is an overview of your academic progress and achievements.</p>
+        </section>
+
+        <section class="profile-card" id="profile">
+          <h2>Ishaya Victor Sarki</h2>
+          <p><strong>Institution:</strong> BYU-Pathway Worldwide</p>
+          <p><strong>Programme:</strong> Software Development (Accelerated)</p>
+          <p><strong>Degree:</strong> Bachelor's Degree</p>
+          <p><strong>Dashboard:</strong> Personal Academic Progress Record</p>
+        </section>
+
+        <section class="stats" id="results">
+
+          <div class="stat-card">
+            <p>Total Courses</p>
+            <h2>9</h2>
+          </div>
+
+          <div class="stat-card">
+            <p>Average Score</p>
+            <h2>98.57%</h2>
+          </div>
+
+          <div class="stat-card">
+            <p>Courses Passed</p>
+            <h2>9 / 9</h2>
+          </div>
+
+          <div class="stat-card">
+            <p>Highest Score</p>
+            <h2>100%</h2>
+          </div>
+
+        </section>
+
+        <section id="courses">
+
+          <div class="section-heading">
+            <h2>Academic Performance</h2>
+            <span>All nine recorded course results</span>
+          </div>
+
+          <div class="course-list">
+
+            <div class="course-header">
+              <div>Course</div>
+              <div>Performance</div>
+              <div>Score</div>
+              <div>Grade</div>
+            </div>
+
+            <!-- Professional and university courses -->
+
+            <div class="course-row">
+              <div class="course-name">
+                <strong>PC101</strong>
+                <small>Life Skills</small>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:96.46%"></div>
+                </div>
+              </div>
+              <div class="score">96.46%</div>
+              <div><span class="grade">A</span></div>
+            </div>
+
+            <div class="course-row">
+              <div class="course-name">
+                <strong>PC102</strong>
+                <small>Professional Skills</small>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:94.41%"></div>
+                </div>
+              </div>
+              <div class="score">94.41%</div>
+              <div><span class="grade">A</span></div>
+            </div>
+
+            <div class="course-row">
+              <div class="course-name">
+                <strong>PC103</strong>
+                <small>University Skills</small>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:97.83%"></div>
+                </div>
+              </div>
+              <div class="score">97.83%</div>
+              <div><span class="grade">A</span></div>
+            </div>
+
+            <!-- Computer science and web development -->
+
+            <div class="course-row">
+              <div class="course-name">
+                <strong>CSE110</strong>
+                <small>Introduction to Programming</small>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:100%"></div>
+                </div>
+              </div>
+              <div class="score">100%</div>
+              <div><span class="grade">A%</span></div>
+            </div>
+
+            <div class="course-row">
+              <div class="course-name">
+                <strong>CSE111</strong>
+                <small>Programming with Functions</small>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:99.71%"></div>
+                </div>
+              </div>
+              <div class="score">99.71%</div>
+              <div><span class="grade">A</span></div>
+            </div>
+
+            <div class="course-row">
+              <div class="course-name">
+                <strong>WDD130</strong>
+                <small>Web Fundamentals</small>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:98.71%"></div>
+                </div>
+              </div>
+              <div class="score">98.71%</div>
+              <div><span class="grade">A</span></div>
+            </div>
+
+            <!-- Religious courses are listed last -->
+
+            <div class="course-row">
+              <div class="course-name">
+                <strong>REL250A</strong>
+                <small>Jesus Christ and His Everlasting Gospel A</small>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:100%"></div>
+                </div>
+              </div>
+              <div class="score">100%</div>
+              <div><span class="grade">Pass</span></div>
+            </div>
+
+            <div class="course-row">
+              <div class="course-name">
+                <strong>REL250B</strong>
+                <small>Jesus Christ and His Everlasting Gospel B</small>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:100%"></div>
+                </div>
+              </div>
+              <div class="score">100%</div>
+              <div><span class="grade">Pass</span></div>
+            </div>
+
+            <div class="course-row">
+              <div class="course-name">
+                <strong>REL275A</strong>
+                <small>Teachings and Doctrine of the Book of Mormon A</small>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:100%"></div>
+                </div>
+              </div>
+              <div class="score">100%</div>
+              <div><span class="grade">Pass</span></div>
+            </div>
+
+          </div>
+        </section>
+
+        <div class="note">
+          <strong>Academic Note:</strong>
+          This dashboard is a personal summary based on the course results
+          provided by the student. The 98.57% average is a simple arithmetic
+          average of the nine percentages, not an official BYU-Pathway GPA
+          or credit-weighted academic average. For official records, consult
+          the BYU-Pathway student portal.
         </div>
+
       </div>
 
-      <div class="course-card">
-        <h3>PC103 – University Skills</h3>
-        <p>Grade: A</p>
-        <div class="grade">97.83%</div>
-        <div class="progress">
-          <div class="progress-bar" style="width:97.83%"></div>
-        </div>
-      </div>
+      <footer>
+        Personal Academic Dashboard | Ishaya Victor Sarki |
+        BYU-Pathway Worldwide
+      </footer>
 
-      <div class="course-card">
-        <h3>REL250A – Jesus Christ and His Everlasting Gospel A</h3>
-        <p>Grade: Pass</p>
-        <div class="grade">100%</div>
-        <div class="progress">
-          <div class="progress-bar" style="width:100%"></div>
-        </div>
-      </div>
-
-      <div class="course-card">
-        <h3>REL250B – Jesus Christ and His Everlasting Gospel B</h3>
-        <p>Grade: Pass</p>
-        <div class="grade">100%</div>
-        <div class="progress">
-          <div class="progress-bar" style="width:100%"></div>
-        </div>
-      </div>
-
-      <div class="course-card">
-        <h3>REL275A – Teachings and Doctrine of the Book of Mormon A</h3>
-        <p>Grade: Pass</p>
-        <div class="grade">100%</div>
-        <div class="progress">
-          <div class="progress-bar" style="width:100%"></div>
-        </div>
-      </div>
-
-      <div class="course-card">
-        <h3>CSE111 – Programming with Functions</h3>
-        <p>Grade: A</p>
-        <div class="grade">99.71%</div>
-        <div class="progress">
-          <div class="progress-bar" style="width:99.71%"></div>
-        </div>
-      </div>
-
-      <div class="course-card">
-        <h3>WDD130 – Web Fundamentals</h3>
-        <p>Grade: A</p>
-        <div class="grade">98.71%</div>
-        <div class="progress">
-          <div class="progress-bar" style="width:98.71%"></div>
-        </div>
-      </div>
-
-    </section>
-
-    <div class="note">
-      <h3>Academic Note</h3>
-      <p>
-        This dashboard displays the course scores provided by the student.
-        The average shown is a simple average of the eight listed scores.
-        It is not an official BYU-Pathway GPA or credit-weighted average.
-      </p>
-    </div>
-
-    <footer>
-      <p>Academic Dashboard | Victor Ishaya</p>
-      <p>BYU-Pathway Worldwide</p>
-    </footer>
-
+    </main>
   </div>
-
 </body>
 </html>
