@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victor Ishaya | Academic Dashboard</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    header {
+      background: #12345a;
+      color: white;
+      padding: 35px 20px;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      margin: 7px 0;
+      color: #dbeafe;
+    }
+
+    .section-title {
+      margin: 25px 0 15px;
+      font-size: 22px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .summary-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .summary-card h2 {
+      color: #12345a;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .summary-card p {
+      color: #64748b;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .course-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+
+    .course-card h3 {
+      color: #12345a;
+      margin-bottom: 10px;
+    }
+
+    .grade {
+      font-size: 25px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #15803d;
+    }
+
+    .progress {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #16a34a;
+      border-radius: 20px;
+    }
+
+    .note {
+      margin-top: 25px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px;
+      color: #64748b;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>Academic Performance Dashboard</h1>
+      <p><strong>Student:</strong> Victor Ishaya</p>
+      <p><strong>Institution:</strong> BYU-Pathway Worldwide</p>
+      <p><strong>Programme:</strong> Software Development (Accelerated)</p>
+      <p><strong>Degree:</strong> Bachelor's Degree</p>
+    </header>
+
+    <h2 class="section-title">Academic Overview</h2>
+
+    <section class="summary">
+
+      <div class="summary-card">
+        <h2>8</h2>
+        <p>Courses Listed</p>
+      </div>
+
+      <div class="summary-card">
+        <h2>98.39%</h2>
+        <p>Average Score</p>
+      </div>
+
+      <div class="summary-card">
+        <h2>8</h2>
+        <p>Courses Passed</p>
+      </div>
+
+    </section>
+
+    <h2 class="section-title">Course Grades</h2>
+
+    <section class="courses">
+
+      <div class="course-card">
+        <h3>PC101 – Life Skills</h3>
+        <p>Grade: A</p>
+        <div class="grade">96.46%</div>
+        <div class="progress">
+          <div class="progress-bar" style="width:96.46%"></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <h3>PC102 – Professional Skills</h3>
+        <p>Grade: A</p>
+        <div class="grade">94.41%</div>
+        <div class="progress">
+          <div class="progress-bar" style="width:94.41%"></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <h3>PC103 – University Skills</h3>
+        <p>Grade: A</p>
+        <div class="grade">97.83%</div>
+        <div class="progress">
+          <div class="progress-bar" style="width:97.83%"></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <h3>REL250A – Jesus Christ and His Everlasting Gospel A</h3>
+        <p>Grade: Pass</p>
+        <div class="grade">100%</div>
+        <div class="progress">
+          <div class="progress-bar" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <h3>REL250B – Jesus Christ and His Everlasting Gospel B</h3>
+        <p>Grade: Pass</p>
+        <div class="grade">100%</div>
+        <div class="progress">
+          <div class="progress-bar" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <h3>REL275A – Teachings and Doctrine of the Book of Mormon A</h3>
+        <p>Grade: Pass</p>
+        <div class="grade">100%</div>
+        <div class="progress">
+          <div class="progress-bar" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <h3>CSE111 – Programming with Functions</h3>
+        <p>Grade: A</p>
+        <div class="grade">99.71%</div>
+        <div class="progress">
+          <div class="progress-bar" style="width:99.71%"></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <h3>WDD130 – Web Fundamentals</h3>
+        <p>Grade: A</p>
+        <div class="grade">98.71%</div>
+        <div class="progress">
+          <div class="progress-bar" style="width:98.71%"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="note">
+      <h3>Academic Note</h3>
+      <p>
+        This dashboard displays the course scores provided by the student.
+        The average shown is a simple average of the eight listed scores.
+        It is not an official BYU-Pathway GPA or credit-weighted average.
+      </p>
+    </div>
+
+    <footer>
+      <p>Academic Dashboard | Victor Ishaya</p>
+      <p>BYU-Pathway Worldwide</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
